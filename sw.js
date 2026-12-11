@@ -1,6 +1,6 @@
 // ⚠️ 앱 파일을 수정해서 다시 올릴 때마다 이 VERSION 값을 꼭 올려주세요.
 //    (index.html 안의 APP_VERSION 도 같은 값으로 맞춰주세요)
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const CACHE = 'kkul-' + VERSION;
 const ASSETS = [
   './',

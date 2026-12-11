@@ -16,3 +16,9 @@
 ## 데이터
 - 모든 데이터는 폰 안에만 저장돼요 (서버 전송 없음). 설정 → 💾 데이터에서 백업/CSV 내보내기.
 - PIN은 다른 사람이 쉽게 못 보게 막는 잠금이고, 데이터 자체를 암호화하지는 않아요.
+
+## 안드로이드 앱 (APK)
+- 다운로드 페이지: https://foryouwin.github.io/kkul-budget/download.html
+- `kkul-budget.apk` 는 웹앱(GitHub Pages)을 화면 가득 띄우는 얇은 앱이에요. 기능 업데이트는 웹만 고치면 앱에도 반영돼요.
+- 다시 빌드: `KS_PASS=비밀번호 KEYSTORE=서명키.jks android/build.sh` (Android SDK build-tools 35, platform 34 필요)
+- ⚠️ 서명 키(`kkul-release.jks`)와 비밀번호는 저장소에 올리지 말고 따로 보관하세요. 키가 바뀌면 기존 앱 위에 업데이트 설치가 안 돼요.

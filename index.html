@@ -327,7 +327,7 @@ nav.tabs button.on .i{transform:translateY(-2px) scale(1.1)}
 
 <script>
 'use strict';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const KEY = 'kkul_budget_v1';
 const EMOJIS = ['☕','🍱','🛵','🍜','🍰','🍺','👨‍👩‍👧','💝','🏋️','🚌','🚗','⛽','🛍️','👕','💄','🎮','🎬','📚','🎸','✈️','🏥','💊','🐶','🎁','📱','💡','🏠','🛡️','💳','🎓','🧾','📌'];
 const $ = (s) => document.querySelector(s);
@@ -674,6 +674,11 @@ $('#fxAdd').onclick = () => {
 
 /* 내보내기 / 백업 */
 async function giveFile(name, text, type) {
+  if (window.KkulAndroid) { // 안드로이드 앱 안에서는 '다운로드' 폴더에 바로 저장
+    const r = window.KkulAndroid.saveFile(name, type, text);
+    toast(r === 'ok' ? '📁 다운로드 폴더에 저장했어요' : r === 'perm' ? '저장 권한을 허용한 뒤 다시 눌러 주세요' : '저장하지 못했어요 😢');
+    return;
+  }
   const blob = new Blob([text], { type });
   try {
     const file = new File([blob], name, { type });
