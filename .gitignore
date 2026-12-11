@@ -1,3 +1,4 @@
 android/build/
 *.jks
 *password*.txt
+*.idsig
